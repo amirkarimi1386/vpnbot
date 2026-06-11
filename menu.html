@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>منو</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    background: var(--tg-theme-bg-color, #ffffff);
+    color: var(--tg-theme-text-color, #000000);
+    padding: 12px;
+    min-height: 100vh;
+  }
+
+  .grid {
+    display: grid;
+    gap: 10px;
+  }
+
+  .row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 16px 12px;
+    border: none;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    direction: rtl;
+    text-align: center;
+    transition: transform 0.1s, opacity 0.1s;
+    color: #ffffff;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    width: 100%;
+  }
+
+  .btn:active {
+    transform: scale(0.96);
+    opacity: 0.85;
+  }
+
+  /* رنگ‌ها */
+  .btn-primary  { background: linear-gradient(135deg, #2196F3, #1565C0); }
+  .btn-success  { background: linear-gradient(135deg, #4CAF50, #2E7D32); }
+  .btn-warning  { background: linear-gradient(135deg, #FF9800, #E65100); }
+  .btn-danger   { background: linear-gradient(135deg, #F44336, #B71C1C); }
+  .btn-purple   { background: linear-gradient(135deg, #9C27B0, #6A1B9A); }
+  .btn-teal     { background: linear-gradient(135deg, #009688, #00695C); }
+  .btn-admin    { background: linear-gradient(135deg, #607D8B, #37474F); }
+
+  .emoji { font-size: 18px; }
+
+  /* اگه تم تاریک بود سایه بیشتر */
+  @media (prefers-color-scheme: dark) {
+    .btn { box-shadow: 0 2px 8px rgba(0,0,0,0.4); }
+  }
+</style>
+</head>
+<body>
+
+<div class="grid" id="menu">
+  <!-- ردیف ۱: خرید + سرویس‌های من -->
+  <div class="row-2">
+    <button class="btn btn-success" onclick="send('🛍 خرید سرویس')">
+      <span class="emoji">🛍</span> خرید سرویس
+    </button>
+    <button class="btn btn-primary" onclick="send('📋 سرویس‌های من')">
+      <span class="emoji">📋</span> سرویس‌های من
+    </button>
+  </div>
+
+  <!-- ردیف ۲: حساب کاربری (100%) -->
+  <button class="btn btn-primary" onclick="send('👤 حساب کاربری من')">
+    <span class="emoji">👤</span> حساب کاربری من
+  </button>
+
+  <!-- ردیف ۳: دعوت + پشتیبانی -->
+  <div class="row-2">
+    <button class="btn btn-warning" onclick="send('🎁 دعوت دوستان')">
+      <span class="emoji">🎁</span> دعوت دوستان
+    </button>
+    <button class="btn btn-teal" onclick="send('🎫 پشتیبانی')">
+      <span class="emoji">🎫</span> پشتیبانی
+    </button>
+  </div>
+</div>
+
+<!-- دکمه ادمین (فقط اگه پارامتر admin=1 باشه) -->
+<div id="admin-row" style="display:none; margin-top:10px;">
+  <button class="btn btn-admin" onclick="send('⚙️ پنل مدیریت')">
+    <span class="emoji">⚙️</span> پنل مدیریت
+  </button>
+</div>
+
+<script>
+  const tg = window.Telegram.WebApp;
+  tg.ready();
+  tg.expand();
+
+  // بررسی پارامتر ادمین
+  const params = new URLSearchParams(tg.initData);
+  const startParam = tg.initDataUnsafe?.start_param || '';
+  if (startParam === 'admin' || location.search.includes('admin=1')) {
+    document.getElementById('admin-row').style.display = 'block';
+  }
+
+  function send(text) {
+    tg.sendData(text);
+  }
+</script>
+</body>
+</html>
